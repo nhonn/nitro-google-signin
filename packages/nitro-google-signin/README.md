@@ -30,40 +30,68 @@ In the [Google Cloud console](https://console.cloud.google.com/apis/credentials)
 | Android         | Package name plus the SHA-1 of every signing key: debug, upload, and the Play App Signing key. Not passed to the library.                |
 | iOS             | Bundle identifier. `GIDClientID` on iOS.                                                                                                 |
 
-The client IDs live in each platform's native config by default, the same keys Google's own SDKs read. Pass `webClientId` or `iosClientId` to `configure` only to override them, for example per environment.
+The client IDs live in each platform's native config, the same keys Google's own SDKs read. Keep them out of git in a `.env` file at the project root, which the native builds read — no quotes, no spaces around `=`:
+
+```sh
+# Web application client: the ID token audience on both platforms.
+GOOGLE_WEB_CLIENT_ID=123456789-web.apps.googleusercontent.com
+# iOS client and its reversed form, the URL scheme Google returns to.
+GOOGLE_IOS_CLIENT_ID=123456789-ios.apps.googleusercontent.com
+GOOGLE_IOS_URL_SCHEME=com.googleusercontent.apps.123456789-ios
+```
+
+The values are compiled into the app, so rebuild it after changing `.env`. Pass `webClientId` or `iosClientId` to `configure` only to override the native config, for example per environment.
 
 ### iOS
 
-Add both client IDs and the reversed iOS client ID as a URL scheme to `ios/<App>/Info.plist`. Without the URL scheme, sign-in rejects with `DEVELOPER_ERROR` instead of crashing.
+The `Info.plist` keys read the `.env` values as build settings. Without the URL scheme, sign-in rejects with `DEVELOPER_ERROR` instead of crashing.
 
 ```xml
 <key>GIDClientID</key>
-<string>123456789-ios.apps.googleusercontent.com</string>
+<string>$(GOOGLE_IOS_CLIENT_ID)</string>
 <key>GIDServerClientID</key>
-<string>123456789-web.apps.googleusercontent.com</string>
+<string>$(GOOGLE_WEB_CLIENT_ID)</string>
 <key>CFBundleURLTypes</key>
 <array>
   <dict>
     <key>CFBundleURLSchemes</key>
     <array>
-      <string>com.googleusercontent.apps.123456789-ios</string>
+      <string>$(GOOGLE_IOS_URL_SCHEME)</string>
     </array>
   </dict>
 </array>
+```
+
+Define the settings through an xcconfig that includes the root `.env` — `KEY=value` lines are valid xcconfig settings — and set it as the base configuration of the app target:
+
+```
+// ios/GoogleSignIn.xcconfig
+#include? "../.env"
 ```
 
 Without `GIDClientID`, the iOS client ID falls back to `CLIENT_ID` in a bundled Firebase `GoogleService-Info.plist`. The SDK uses `ASWebAuthenticationSession`, so the app delegate needs no URL handling.
 
 ### Android
 
-No manifest changes are needed. The Web client ID comes from the `default_web_client_id` string resource. The Google Services Gradle plugin generates it from `google-services.json`; without Firebase, declare it yourself:
+No manifest changes are needed. The Web client ID comes from the `default_web_client_id` string resource, which the app module's `build.gradle.kts` generates from `.env`:
 
-```xml
-<!-- android/app/src/main/res/values/google_sign_in.xml -->
-<resources>
-  <string name="default_web_client_id" translatable="false">123456789-web.apps.googleusercontent.com</string>
-</resources>
+```kotlin
+val env: Map<String, String> = rootProject.file("../.env").let { file ->
+  if (!file.isFile) return@let emptyMap()
+  file.readLines()
+    .map { it.trim() }
+    .filter { it.isNotEmpty() && !it.startsWith("#") && it.contains('=') }
+    .associate { it.substringBefore('=').trim() to it.substringAfter('=').trim() }
+}
+
+android {
+  defaultConfig {
+    resValue("string", "default_web_client_id", env["GOOGLE_WEB_CLIENT_ID"] ?: "")
+  }
+}
 ```
+
+The Google Services Gradle plugin generates the same resource from `google-services.json`; use one or the other.
 
 The package ships the Credential Manager keep rules for minified release builds.
 
