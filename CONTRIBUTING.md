@@ -49,7 +49,9 @@ bun run test:android --device <adb-serial>
 
 CI builds the example and runs the harness tests on an iOS simulator and an Android emulator. Name tests that only apply to one platform `*.ios.harness.ts` or `*.android.harness.ts`.
 
-To try a change by hand, put your OAuth client IDs in the example's `Info.plist` and `google_sign_in.xml`, see [Run the example](README.md#run-the-example). Do not commit real client IDs.
+To try a change by hand, copy `example/.env.example` to `example/.env` and fill in your OAuth client IDs, see [Run the example](README.md#run-the-example). The native builds read `.env`, so rebuild the app after changing it. `.env` is gitignored; do not commit real client IDs.
+
+The harness tests need a `.env` too, but not real IDs: CI copies `.env.example` as is.
 
 ## Pull requests
 

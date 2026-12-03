@@ -4,6 +4,15 @@ plugins {
   id("com.margelo.nitroui")
 }
 
+// KEY=value lines from example/.env; GOOGLE_WEB_CLIENT_ID becomes the default_web_client_id resource.
+val env: Map<String, String> = rootProject.file("../.env").let { file ->
+  if (!file.isFile) return@let emptyMap()
+  file.readLines()
+    .map { it.trim() }
+    .filter { it.isNotEmpty() && !it.startsWith("#") && it.contains('=') }
+    .associate { it.substringBefore('=').trim() to it.substringAfter('=').trim() }
+}
+
 android {
   namespace = "com.example.example"
   compileSdk = 36
@@ -14,6 +23,7 @@ android {
     targetSdk = 36
     versionCode = 1
     versionName = "1.0"
+    resValue("string", "default_web_client_id", env["GOOGLE_WEB_CLIENT_ID"] ?: "")
   }
   signingConfigs {
     getByName("debug") {

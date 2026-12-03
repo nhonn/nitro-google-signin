@@ -1,0 +1,3 @@
+#include "../.nitro/NitroUI.xcconfig"
+// GOOGLE_* client IDs for Info.plist. .env uses KEY=value lines, which are valid xcconfig settings.
+#include? "../.env"

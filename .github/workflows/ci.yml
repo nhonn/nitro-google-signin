@@ -44,6 +44,8 @@ jobs:
         with:
           bun-version-file: package.json
       - run: bun install --frozen-lockfile
+      # Placeholder client IDs: the harness tests need non-empty IDs, not real ones.
+      - run: cp example/.env.example example/.env
       - uses: actions/cache@v6
         with:
           path: example/.nitro/build/SourcePackages
@@ -75,6 +77,8 @@ jobs:
         with:
           bun-version-file: package.json
       - run: bun install --frozen-lockfile
+      # Placeholder client IDs: the harness tests need non-empty IDs, not real ones.
+      - run: cp example/.env.example example/.env
       - name: Build the example for an x86_64 emulator
         run: bun run example android --build-only --abi x86_64
       - name: Enable KVM for the emulator

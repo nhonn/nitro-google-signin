@@ -4,7 +4,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'nitro-ui-harness'
 import { rejectionCode, thrownCode } from './expectCode'
 
 // These tests run the native module without a Google account or network access.
-// The client IDs come from GIDClientID and GIDServerClientID in the example's Info.plist.
+// The client IDs come from GIDClientID and GIDServerClientID in Info.plist, which the build fills from example/.env.
 beforeAll(async () => {
   GoogleSignIn.configure()
   await GoogleSignIn.signOut()
@@ -38,7 +38,7 @@ describe('iOS URL scheme check', () => {
   afterAll(() => GoogleSignIn.configure())
 
   it('rejects sign-in with DEVELOPER_ERROR instead of crashing', async () => {
-    // Info.plist registers only the reversed form of its GIDClientID.
+    // Info.plist registers only GOOGLE_IOS_URL_SCHEME from example/.env, the reversed form of its GIDClientID.
     GoogleSignIn.configure({ iosClientId: 'UNREGISTERED_CLIENT_ID.apps.googleusercontent.com' })
     expect(await rejectionCode(GoogleSignIn.presentExplicitSignIn())).toBe('DEVELOPER_ERROR')
   })

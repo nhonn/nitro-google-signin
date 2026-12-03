@@ -5,7 +5,7 @@ import { rejectionCode, thrownCode } from './expectCode'
 import { resetSignIn } from './resetSignIn'
 
 // These tests run the native module without a Google account or network access.
-// The client IDs come from the example's Info.plist and google_sign_in.xml.
+// The client IDs come from example/.env, which the native builds read into Info.plist and default_web_client_id.
 beforeAll(async () => {
   GoogleSignIn.configure()
   await resetSignIn()

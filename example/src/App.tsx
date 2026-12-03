@@ -6,7 +6,14 @@ import {
   type GoogleSession,
   type SignInResult,
 } from 'nitro-google-signin'
-import { ScrollView, Text, useColorScheme, useSafeAreaInsets, View } from 'nitro-ui-renderer'
+import {
+  ScrollView,
+  ScrollViewContent,
+  Text,
+  useColorScheme,
+  useSafeAreaInsets,
+  View,
+} from 'nitro-ui-renderer'
 
 import { Button } from './Button'
 import { GoogleSignInButton } from './GoogleSignInButton'
@@ -19,8 +26,8 @@ function describeError(error: unknown): string {
   return code === undefined ? message : `${code}: ${message}`
 }
 
-// The client IDs come from GIDClientID and GIDServerClientID in ios/NitroUI/Info.plist and from
-// default_web_client_id in android/app/src/main/res/values/google_sign_in.xml.
+// The client IDs come from example/.env: the iOS build puts them in Info.plist through ios/GoogleSignIn.xcconfig,
+// and the Android build turns GOOGLE_WEB_CLIENT_ID into the default_web_client_id resource.
 function configure(): string | undefined {
   try {
     GoogleSignIn.configure({ requestOfflineAccess: true })
@@ -111,7 +118,7 @@ export function App() {
 
   return (
     <ScrollView layout={{ flex: 1 }}>
-      <View
+      <ScrollViewContent
         layout={{
           paddingTop: insets.top + 24,
           paddingBottom: insets.bottom + 24,
@@ -149,7 +156,7 @@ export function App() {
         <Button title="Check Play services" onPress={checkPlayServices} />
         <Button title="Sign out" onPress={signOut} />
         <Button title="Revoke access" onPress={revokeAccess} />
-      </View>
+      </ScrollViewContent>
     </ScrollView>
   )
 }
