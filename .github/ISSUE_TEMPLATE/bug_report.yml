@@ -1,0 +1,69 @@
+name: Bug report
+description: Something in nitro-google-signin does not work as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Most `DEVELOPER_ERROR` and early `cancelled` results come from the Google Cloud setup. Check the [setup guide](https://github.com/nhonn/nitro-google-signin/blob/main/packages/nitro-google-signin/README.md#set-up-google-cloud) and [CONTRIBUTING.md](https://github.com/nhonn/nitro-google-signin/blob/main/CONTRIBUTING.md#before-you-open-an-issue) first.
+        Never paste ID tokens, access tokens, server auth codes or client secrets.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: The smallest code that shows the problem, including your `GoogleSignIn.configure` options with client IDs shortened.
+      render: tsx
+    validations:
+      required: true
+  - type: input
+    id: error-code
+    attributes:
+      label: Error code
+      description: The result of `getGoogleSignInErrorCode(error)`, or the `SignInResult` type.
+      placeholder: DEVELOPER_ERROR
+  - type: textarea
+    id: error
+    attributes:
+      label: Error message and native logs
+      description: The full `error.message`, plus relevant Xcode console or `adb logcat` lines (filter by `NitroGoogleSignIn`).
+      render: text
+  - type: dropdown
+    id: platforms
+    attributes:
+      label: Platforms
+      multiple: true
+      options:
+        - iOS
+        - Android
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Package and SDK versions, plus the device or simulator.
+      value: |
+        - nitro-google-signin:
+        - nitro-ui-renderer:
+        - nitro-core:
+        - Xcode / Android Gradle Plugin:
+        - Device or simulator, OS version:
+        - Google Play services version (Android):
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I followed the Google Cloud setup in the README.
+          required: true
+        - label: I searched existing issues.
+          required: true
