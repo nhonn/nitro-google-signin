@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Web application OAuth client ID. Remove this file if you apply the Google Services Gradle plugin,
+     which generates the same resource from google-services.json. -->
+<resources>
+  <string name="default_web_client_id" translatable="false">YOUR_WEB_CLIENT_ID.apps.googleusercontent.com</string>
+</resources>
