@@ -1,0 +1,69 @@
+{
+  "name": "nitro-google-signin",
+  "version": "0.1.0",
+  "description": "Google Sign-In for NitroUI apps: Credential Manager on Android and the Google Sign-In SDK on iOS, built with Nitro 1.0.",
+  "type": "module",
+  "module": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./package.json": "./package.json"
+  },
+  "imports": {
+    "#nitro/*": "./nitrogen/generated/shared/javascript/*.cjs"
+  },
+  "files": [
+    "src",
+    "!src/**/*.test.ts",
+    "ios",
+    "android",
+    "nitro.json",
+    "Package.swift",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "specs": "bun run --bun nitrogen",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "nitro-core": "1.0.0-alpha.nightly.138.g43e09c161101"
+  },
+  "peerDependencies": {
+    "nitro-ui-renderer": ">=0.3.0"
+  },
+  "devDependencies": {
+    "nitrogen": "1.0.0-alpha.nightly.138.g43e09c161101"
+  },
+  "keywords": [
+    "nitro-ui",
+    "nitro",
+    "nitro-modules",
+    "google-sign-in",
+    "google-signin",
+    "sign-in-with-google",
+    "credential-manager",
+    "oauth",
+    "openid-connect",
+    "ios",
+    "android"
+  ],
+  "license": "MIT",
+  "author": "Noah Nguyen <noahnguyen078@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nhonn/nitro-google-signin.git",
+    "directory": "packages/nitro-google-signin"
+  },
+  "homepage": "https://github.com/nhonn/nitro-google-signin#readme",
+  "bugs": {
+    "url": "https://github.com/nhonn/nitro-google-signin/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,0 +1,11 @@
+// NitroUI applies this script to its runtime library, which compiles this module's Kotlin sources.
+dependencies {
+  implementation("androidx.credentials:credentials:1.6.0")
+  implementation("androidx.credentials:credentials-play-services-auth:1.6.0")
+  // googleid 1.2.1 is compiled with Kotlin 2.4 metadata, which NitroUI's Kotlin 2.2 compiler cannot read.
+  implementation("com.google.android.libraries.identity.googleid:googleid:1.2.0")
+  implementation("com.google.android.gms:play-services-auth:22.0.0")
+}
+
+// Keep rules for apps that minify their release build.
+android.defaultConfig.consumerProguardFiles(new File(buildscript.sourceFile.parentFile, "consumer-rules.pro"))
