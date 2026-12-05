@@ -9,12 +9,13 @@ Google Sign-In for [NitroUI](https://nitro-ui.com) apps: Credential Manager on A
 bun add nitro-google-signin
 ```
 
-Requires `nitro-ui-renderer` 0.3.0 or later. Setup and API: [package README](packages/nitro-google-signin/README.md).
+Requires `nitro-ui-renderer` 0.3.0 or later. Setup and API: [documentation site](https://nitro-google-signin.otterspark.xyz) or the [package README](packages/nitro-google-signin/README.md).
 
 | Path                                                           | Contents                                                                                                                                                                                                                                               |
 | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | [`packages/nitro-google-signin`](packages/nitro-google-signin) | The published package: `GoogleSignIn` spec, Swift and Kotlin implementations, Swift package and Gradle dependencies. See its [README](packages/nitro-google-signin/README.md).                                                                         |
 | [`example`](example)                                           | A NitroUI app that calls every API, with a branded "Sign in with Google" button you can copy (`example/src/GoogleSignInButton.tsx`).                                                                                                                   |
+| [`website`](website)                                           | The [documentation site](https://nitro-google-signin.otterspark.xyz), built with Docusaurus: `cd website && bun install && bun run start`.                                                                                                             |
 | [`.agents/skills`](.agents/skills)                             | Nitro and NitroUI agent skills from [margelo/react-native-skills](https://github.com/margelo/react-native-skills/tree/main/skills) and [margelo/nitro-ui](https://github.com/margelo/nitro-ui/tree/main/.agents/skills), pinned in `skills-lock.json`. |
 
 ## Develop
