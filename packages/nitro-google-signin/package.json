@@ -1,6 +1,6 @@
 {
   "name": "nitro-google-signin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Google Sign-In for NitroUI apps: Credential Manager on Android and the Google Sign-In SDK on iOS, built with Nitro 1.0.",
   "type": "module",
   "module": "./src/index.ts",

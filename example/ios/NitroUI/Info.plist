@@ -24,6 +24,8 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
+	<key>CADisableMinimumFrameDurationOnPhone</key>
+	<true/>
 	<key>NSBonjourServices</key>
 	<array>
 		<string>_nitroui._tcp</string>

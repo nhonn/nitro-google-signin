@@ -70,7 +70,7 @@ function Hero() {
   return (
     <header className={styles.hero}>
       <div className={styles.heroMeta}>
-        <span className={styles.badgeNew}>v0.1.0</span>
+        <span className={styles.badgeNew}>v0.1.1</span>
         <span>Nitro 1.0 · Swift · Kotlin</span>
       </div>
       <h1 className={styles.heroTitle}>

@@ -67,9 +67,9 @@ const config: Config = {
       respectPrefersColorScheme: false,
     },
     announcementBar: {
-      id: 'release-0-1-0',
+      id: 'release-0-1-1',
       content:
-        'nitro-google-signin 0.1.0 is out: Google Sign-In for NitroUI on Nitro 1.0. <a href="/docs/resources/changelog">Read the changelog</a>',
+        'nitro-google-signin 0.1.1 is out: tested with NitroUI 0.4.0. <a href="/docs/resources/changelog">Read the changelog</a>',
       isCloseable: true,
     },
     navbar: {
