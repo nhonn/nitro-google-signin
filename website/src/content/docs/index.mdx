@@ -1,0 +1,182 @@
+---
+title: Google Sign-In for NitroUI
+description: 'Google Sign-In for NitroUI apps: Credential Manager on Android and the Google Sign-In SDK on iOS, built with Nitro 1.0.'
+template: splash
+editUrl: false
+hero:
+  title: Google Sign-In for NitroUI.
+  tagline: 'v0.1.1 · Nitro 1.0 · Swift · Kotlin. Credential Manager on Android and the Google Sign-In SDK on iOS, behind one typed API. Returning users, incremental scopes, fresh tokens and server auth codes.'
+  actions:
+    - text: Get started
+      link: /docs/getting-started/quick-start
+      variant: primary
+    - text: API reference
+      link: /docs/api/google-sign-in
+      variant: secondary
+---
+
+import { CardGrid, LinkButton, LinkCard, TabItem, Tabs } from '@astrojs/starlight/components'
+
+```sh
+bun add nitro-google-signin
+```
+
+## Two platforms. One API.
+
+The library wraps each platform's current Google identity SDK and smooths over the differences that matter to your app.
+
+<div class="products">
+  <CardGrid>
+    <LinkCard
+      title="Credential Manager"
+      description="Android · API 26+. Sign-in, auto-select and ID token refresh, with scopes from AuthorizationClient."
+      href="/docs/getting-started/android"
+    />
+    <LinkCard
+      title="Google Sign-In SDK 10"
+      description="iOS 16+. Silent restore, ASWebAuthenticationSession, no app delegate URL handling."
+      href="/docs/getting-started/ios"
+    />
+    <LinkCard
+      title="One call"
+      description="signInWithGoogle() restores a returning user, and shows the account sheet only when there is no saved credential."
+      href="/docs/api/helpers#signinwithgoogle"
+    />
+    <LinkCard
+      title="Swift + Kotlin"
+      description="Nitro 1.0. A HybridObject spec with native implementations on both platforms, bound by Nitrogen."
+      href="/docs/resources/contributing"
+    />
+  </CardGrid>
+</div>
+
+## Everything the sign-in flow needs
+
+From the first tap to the token your backend verifies, with the same TypeScript API on Android and iOS.
+
+<CardGrid>
+  <LinkCard
+    title="Returning users"
+    description="signIn() restores the previous account; enableAutoSelect skips the Android sheet for one account."
+    href="/docs/guides/sign-in-flows"
+  />
+  <LinkCard
+    title="Incremental scopes"
+    description="requestScopes() asks for Google API access when a feature needs it, not at sign-in."
+    href="/docs/guides/scopes"
+  />
+  <LinkCard
+    title="Server auth codes"
+    description="One-time codes from interactive sign-in and requestScopes, for refresh tokens on your backend."
+    href="/docs/guides/scopes#server-auth-codes"
+  />
+  <LinkCard
+    title="Fresh tokens"
+    description="getTokens() returns an ID token valid for at least five more minutes on both platforms."
+    href="/docs/guides/tokens"
+  />
+  <LinkCard
+    title="Stored sessions"
+    description="getCurrentUser() is synchronous and offline, from the Keychain or Keystore-encrypted storage."
+    href="/docs/guides/tokens#stored-session"
+  />
+  <LinkCard
+    title="Typed errors"
+    description="Every native failure carries a [CODE] tag; getGoogleSignInErrorCode() returns a typed union."
+    href="/docs/api/error-codes"
+  />
+  <LinkCard
+    title="Cancellation is a result"
+    description="Sign-in resolves success, cancelled or noSavedCredential. Only real failures reject."
+    href="/docs/api/types#signinresult"
+  />
+  <LinkCard
+    title="Branded button"
+    description="A copy-paste “Sign in with Google” button built from NitroUI views, per Google’s guidelines."
+    href="/docs/guides/sign-in-button"
+  />
+</CardGrid>
+
+## From tap to backend in three lines
+
+Configure once, sign in from your button, and hand a fresh ID token to every request. The full API is there when the helpers are not enough.
+
+<Tabs>
+  <TabItem label="Quick start">
+
+```ts
+import { getIdToken, GoogleSignIn, signInWithGoogle } from 'nitro-google-signin'
+
+// Once at startup. Client IDs come from the native config.
+GoogleSignIn.configure()
+
+// From your sign-in button. undefined when the user cancels.
+const session = await signInWithGoogle()
+if (session !== undefined) await sendToBackend(session.idToken)
+
+// Per request: valid for at least five more minutes.
+const idToken = await getIdToken() // undefined when signed out
+```
+
+  </TabItem>
+  <TabItem label="Scopes">
+
+```ts
+import { GoogleSignIn, isSignInSuccess } from 'nitro-google-signin'
+
+GoogleSignIn.configure({ requestOfflineAccess: true })
+
+const result = await GoogleSignIn.presentExplicitSignIn()
+if (isSignInSuccess(result)) {
+  const { idToken, serverAuthCode } = result.session
+  await sendToBackend(idToken, serverAuthCode)
+}
+
+const { accessToken, scopes } = await GoogleSignIn.requestScopes([
+  'https://www.googleapis.com/auth/drive.readonly',
+])
+```
+
+  </TabItem>
+  <TabItem label="Errors">
+
+```ts
+import { getGoogleSignInErrorCode, GoogleSignIn } from 'nitro-google-signin'
+
+try {
+  await GoogleSignIn.requestScopes([scope])
+} catch (error) {
+  switch (getGoogleSignInErrorCode(error)) {
+    case 'SIGN_IN_CANCELLED': // the user declined consent
+      return
+    case 'DEVELOPER_ERROR': // missing SHA-1 or iOS URL scheme
+      return reportSetupError(error)
+    default:
+      throw error
+  }
+}
+```
+
+  </TabItem>
+</Tabs>
+
+<LinkButton href="/docs/guides/sign-in-flows" variant="secondary">
+  Read the guides
+</LinkButton>
+
+## At a glance
+
+| Value   | What                    |
+| ------- | ----------------------- |
+| 11      | GoogleSignIn methods    |
+| 10      | Typed error codes       |
+| iOS 16+ | Google Sign-In SDK 10.1 |
+| API 26+ | Credential Manager 1.6  |
+
+## Ship Google Sign-In today.
+
+Create the OAuth clients, add three keys to .env, and call signInWithGoogle().
+
+<LinkButton href="/docs/getting-started/installation" variant="primary">
+  Start the setup
+</LinkButton>

@@ -1,0 +1,192 @@
+---
+// Mirrors the colors, labels and shapes of example/src/GoogleSignInButton.tsx.
+const groups = [
+  { name: 'theme', values: ['light', 'dark', 'neutral'] },
+  { name: 'text', values: ['signIn', 'signUp', 'continue'] },
+  { name: 'shape', values: ['pill', 'rectangular'] },
+] as const
+---
+
+<google-button-preview class="preview">
+  <div class="stage">
+    <span class="button" data-button>
+      <img src="/img/google-logo.svg" alt="" width="20" height="20" />
+      <span data-label>Sign in with Google</span>
+    </span>
+  </div>
+  <div class="controls">
+    {
+      groups.map((group) => (
+        <div class="group" role="radiogroup" aria-label={group.name} data-group={group.name}>
+          <span class="group-label">{group.name}</span>
+          {group.values.map((value, index) => (
+            <button type="button" role="radio" aria-checked={index === 0 ? 'true' : 'false'} class="pill" data-value={value}>
+              {value}
+            </button>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+  <code class="snippet" data-snippet>
+    {'<GoogleSignInButton theme="light" text="signIn" shape="pill" />'}
+  </code>
+</google-button-preview>
+
+<script>
+  const themes = {
+    light: { background: '#ffffff', border: '#747775', text: '#1f1f1f' },
+    dark: { background: '#131314', border: '#8e918f', text: '#e3e3e3' },
+    neutral: { background: '#f2f2f2', border: undefined, text: '#1f1f1f' },
+  } as const
+
+  const labels = {
+    signIn: 'Sign in with Google',
+    signUp: 'Sign up with Google',
+    continue: 'Continue with Google',
+  } as const
+
+  class GoogleButtonPreview extends HTMLElement {
+    state = { theme: 'light', text: 'signIn', shape: 'pill' } as {
+      theme: keyof typeof themes
+      text: keyof typeof labels
+      shape: 'pill' | 'rectangular'
+    }
+
+    connectedCallback() {
+      for (const group of this.querySelectorAll<HTMLElement>('[data-group]')) {
+        const name = group.dataset.group as keyof typeof this.state
+        for (const button of group.querySelectorAll<HTMLButtonElement>('[data-value]')) {
+          button.addEventListener('click', () => {
+            for (const other of group.querySelectorAll('[data-value]')) {
+              other.setAttribute('aria-checked', String(other === button))
+            }
+            this.state = { ...this.state, [name]: button.dataset.value } as typeof this.state
+            this.render()
+          })
+        }
+      }
+      this.render()
+    }
+
+    render() {
+      const { theme, text, shape } = this.state
+      const colors = themes[theme]
+      const button = this.querySelector<HTMLElement>('[data-button]')!
+      button.style.background = colors.background
+      button.style.color = colors.text
+      button.style.border = colors.border === undefined ? 'none' : `1px solid ${colors.border}`
+      button.style.borderRadius = shape === 'pill' ? '20px' : '4px'
+      this.querySelector('[data-label]')!.textContent = labels[text]
+      this.querySelector('[data-snippet]')!.textContent =
+        `<GoogleSignInButton theme="${theme}" text="${text}" shape="${shape}" />`
+    }
+  }
+
+  customElements.define('google-button-preview', GoogleButtonPreview)
+</script>
+
+<style>
+  .preview {
+    display: block;
+    margin: 24px 0 32px;
+    border: 1px solid var(--mm-hairline);
+    border-radius: var(--mm-radius-xl);
+    overflow: hidden;
+  }
+
+  .stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 160px;
+    margin: 0;
+    padding: 32px;
+    background-color: var(--mm-surface);
+    background-image: radial-gradient(var(--mm-hairline) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 40px;
+    padding: 0 12px;
+    font-family: Roboto, var(--mm-font);
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    box-sizing: border-box;
+    transition: all 150ms ease;
+  }
+
+  .button img {
+    margin: 0;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    margin: 0;
+    padding: 16px 20px;
+    border-top: 1px solid var(--mm-hairline);
+  }
+
+  .group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+  }
+
+  .group-label {
+    margin-right: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--mm-stone);
+  }
+
+  .pill {
+    margin: 0;
+    padding: 5px 14px;
+    border: 1px solid var(--mm-hairline);
+    border-radius: var(--mm-radius-full);
+    background: var(--mm-canvas);
+    color: var(--mm-steel);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      background-color 150ms ease,
+      color 150ms ease;
+  }
+
+  .pill:hover {
+    color: var(--mm-primary);
+  }
+
+  .pill[aria-checked='true'] {
+    background: var(--mm-primary);
+    border-color: var(--mm-primary);
+    color: var(--mm-on-primary);
+  }
+
+  .snippet {
+    display: block;
+    margin: 0;
+    padding: 12px 20px;
+    border: none;
+    border-top: 1px solid var(--mm-hairline);
+    border-radius: 0;
+    background: var(--mm-canvas);
+    font-size: 13px;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+</style>

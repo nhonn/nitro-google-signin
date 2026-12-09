@@ -1,0 +1,329 @@
+/*
+ * MiniMax design language: stark white canvas, near-black pills, DM Sans everywhere,
+ * vibrant brand colors reserved for product cards. Tokens follow the MiniMax DESIGN.md.
+ */
+
+:root {
+  /* Color tokens */
+  --mm-primary: #0a0a0a;
+  --mm-on-primary: #ffffff;
+  --mm-charcoal: #222222;
+  --mm-slate: #45515e;
+  --mm-steel: #5f5f5f;
+  --mm-stone: #8e8e93;
+  --mm-muted: #a8aab2;
+  --mm-canvas: #ffffff;
+  --mm-surface: #f7f8fa;
+  --mm-surface-soft: #f2f3f5;
+  --mm-hairline: #e5e7eb;
+  --mm-hairline-soft: #eaecf0;
+  --mm-coral: #ff5530;
+  --mm-magenta: #ea5ec1;
+  --mm-blue: #1456f0;
+  --mm-blue-deep: #1d4ed8;
+  --mm-blue-200: #bfdbfe;
+  --mm-purple: #a855f7;
+  --mm-success-text: #1ba673;
+  --mm-error: #d45656;
+
+  /* Radius tokens */
+  --mm-radius-xs: 4px;
+  --mm-radius-sm: 6px;
+  --mm-radius-md: 8px;
+  --mm-radius-lg: 12px;
+  --mm-radius-xl: 16px;
+  --mm-radius-xxxl: 24px;
+  --mm-radius-hero: 32px;
+  --mm-radius-full: 9999px;
+
+  --mm-font: 'DM Sans Variable', 'DM Sans', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --mm-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+
+  /* Starlight mapping */
+  --sl-font: var(--mm-font);
+  --sl-font-mono: var(--mm-mono);
+  --sl-content-width: 50rem;
+  --sl-sidebar-width: 17rem;
+}
+
+:root[data-theme='light'] {
+  --sl-color-accent-low: var(--mm-blue-200);
+  --sl-color-accent: var(--mm-blue-deep);
+  --sl-color-accent-high: var(--mm-primary);
+  --sl-color-white: var(--mm-primary);
+  --sl-color-gray-1: var(--mm-charcoal);
+  --sl-color-gray-2: var(--mm-slate);
+  --sl-color-gray-3: var(--mm-steel);
+  --sl-color-gray-4: var(--mm-stone);
+  --sl-color-gray-5: var(--mm-hairline);
+  --sl-color-gray-6: var(--mm-surface-soft);
+  --sl-color-gray-7: var(--mm-surface);
+  --sl-color-black: var(--mm-canvas);
+  --sl-color-text: var(--mm-charcoal);
+  --sl-color-hairline: var(--mm-hairline-soft);
+  --sl-color-hairline-light: var(--mm-hairline-soft);
+  --sl-color-hairline-shade: var(--mm-hairline);
+  --sl-color-bg-nav: rgba(255, 255, 255, 0.92);
+  --sl-color-bg-sidebar: var(--mm-canvas);
+  --sl-color-orange: var(--mm-coral);
+  --sl-color-orange-low: var(--mm-surface);
+  --sl-color-orange-high: var(--mm-coral);
+  --sl-color-blue: var(--mm-blue-deep);
+  --sl-color-blue-low: var(--mm-surface);
+  --sl-color-blue-high: var(--mm-blue-deep);
+  --sl-color-green: var(--mm-success-text);
+  --sl-color-green-low: var(--mm-surface);
+  --sl-color-green-high: var(--mm-success-text);
+  --sl-color-red: var(--mm-error);
+  --sl-color-red-low: var(--mm-surface);
+  --sl-color-red-high: var(--mm-error);
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--mm-blue-200);
+  color: var(--mm-primary);
+}
+
+/* ---------- Header ---------- */
+
+.header {
+  backdrop-filter: saturate(180%) blur(12px);
+}
+
+.site-title {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  color: var(--mm-primary);
+}
+
+/* ---------- Sidebar: groups render as small section headers ---------- */
+
+.sidebar-content .group-label .large {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--mm-stone);
+}
+
+.sidebar-content a {
+  font-size: 14px;
+  border-radius: var(--mm-radius-sm);
+}
+
+.sidebar-content a[aria-current='page'] {
+  background: var(--mm-surface);
+  color: var(--mm-primary);
+  font-weight: 500;
+}
+
+/* ---------- Content ---------- */
+
+h1#_top {
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -1px;
+  color: var(--mm-primary);
+}
+
+.sl-markdown-content h2 {
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.4px;
+}
+
+.sl-markdown-content h3 {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.sl-markdown-content a {
+  text-underline-offset: 3px;
+}
+
+.sl-markdown-content :not(pre) > code {
+  border: none;
+  border-radius: var(--mm-radius-xs);
+  background: var(--mm-surface-soft);
+  color: var(--mm-primary);
+  font-weight: 500;
+}
+
+.sl-markdown-content a code {
+  color: var(--mm-blue-deep);
+}
+
+/* Code blocks */
+
+.expressive-code {
+  --ec-brdRad: var(--mm-radius-lg);
+  --ec-brdCol: var(--mm-hairline);
+  --ec-codeBg: var(--mm-surface);
+}
+
+/* Tables: flat data-table chrome */
+
+.sl-markdown-content table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--mm-hairline);
+  border-radius: var(--mm-radius-md);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.sl-markdown-content th {
+  background: var(--mm-surface);
+  color: var(--mm-steel);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  border: none;
+  border-bottom: 1px solid var(--mm-hairline);
+}
+
+.sl-markdown-content td {
+  border: none;
+  border-bottom: 1px solid var(--mm-hairline-soft);
+  padding: 14px 16px;
+  vertical-align: top;
+}
+
+.sl-markdown-content tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.sl-markdown-content td:first-child code {
+  white-space: nowrap;
+}
+
+/* Asides: quiet cards */
+
+.starlight-aside {
+  border: 1px solid var(--mm-hairline);
+  border-radius: var(--mm-radius-lg);
+  background: var(--mm-surface);
+  color: var(--mm-charcoal);
+  padding: 16px 20px;
+}
+
+.starlight-aside__title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+/* Pagination: recommendation tiles */
+
+.pagination-links a {
+  border: 1px solid var(--mm-hairline);
+  border-radius: var(--mm-radius-lg);
+  box-shadow: none;
+}
+
+.pagination-links a:hover {
+  border-color: var(--mm-primary);
+}
+
+/* The changelog page already has a title: hide CHANGELOG.md's own H1. */
+.changelog > h1:first-child {
+  display: none;
+}
+
+/* ---------- Splash home page ---------- */
+
+[data-has-hero] .hero {
+  padding-block: 64px 32px;
+}
+
+[data-has-hero] .hero h1 {
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -2px;
+  color: var(--mm-primary);
+}
+
+[data-has-hero] .sl-link-button {
+  border-radius: var(--mm-radius-full);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+[data-has-hero] .sl-link-button.primary {
+  background: var(--mm-primary);
+  border-color: var(--mm-primary);
+  color: var(--mm-on-primary);
+}
+
+[data-has-hero] .sl-link-button.secondary {
+  border: 1px solid var(--mm-primary);
+  color: var(--mm-primary);
+}
+
+[data-has-hero] .sl-markdown-content h2 {
+  font-size: clamp(1.875rem, 4vw, 2.5rem);
+  letter-spacing: -1px;
+  color: var(--mm-primary);
+}
+
+[data-has-hero] .sl-link-card {
+  border: 1px solid var(--mm-hairline);
+  border-radius: var(--mm-radius-xxxl);
+  box-shadow: none;
+}
+
+[data-has-hero] .sl-link-card:hover {
+  border-color: var(--mm-primary);
+  background: var(--mm-canvas);
+}
+
+/* Product cards: vibrant gradients, 32px radius */
+.products .sl-link-card {
+  min-height: 220px;
+  border: none;
+  border-radius: var(--mm-radius-hero);
+  --sl-color-white: var(--mm-on-primary);
+  --sl-color-gray-2: rgba(255, 255, 255, 0.82);
+  --sl-color-gray-3: var(--mm-on-primary);
+}
+
+.products .sl-link-card:hover {
+  transform: translateY(-4px);
+}
+
+.products .sl-link-card:nth-child(1),
+.products .sl-link-card:nth-child(1):hover {
+  background:
+    radial-gradient(circle at 85% 110%, rgba(255, 196, 120, 0.85), transparent 55%), var(--mm-coral);
+}
+
+.products .sl-link-card:nth-child(2),
+.products .sl-link-card:nth-child(2):hover {
+  background:
+    radial-gradient(circle at 90% 105%, rgba(61, 174, 255, 0.95), transparent 55%), var(--mm-blue);
+}
+
+.products .sl-link-card:nth-child(3),
+.products .sl-link-card:nth-child(3):hover {
+  background:
+    radial-gradient(circle at 90% 110%, rgba(168, 85, 247, 0.9), transparent 58%), var(--mm-magenta);
+}
+
+.products .sl-link-card:nth-child(4),
+.products .sl-link-card:nth-child(4):hover {
+  background:
+    radial-gradient(circle at 100% 100%, rgba(168, 85, 247, 0.55), transparent 50%),
+    var(--mm-primary);
+}
