@@ -4,6 +4,15 @@ All notable changes to `nitro-google-signin` are documented here. The format fol
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-16
+
+Matches the `nitro-core` version NitroUI pins. No API changes.
+
+### Changed
+
+- Example app on NitroUI 0.6.1. Its Android activity now uses `adjustResize`, the keyboard mode NitroUI 0.5.0 adopted for new apps.
+- Depends on `nitro-core` `1.0.0-alpha.nightly.137.gd4793c40b8b8`, the nightly NitroUI 0.3.0 through 0.6.1 pin. Apps on those releases no longer need the `nitro-core` and `nitrogen` overrides and should remove them.
+
 ## [0.1.1] - 2026-12-07
 
 Tested with NitroUI 0.4.0. No API or native changes.
@@ -34,6 +43,7 @@ First release. Depends on `nitro-core` `1.0.0-alpha.nightly.138.g43e09c161101`; 
 - Consumer ProGuard rules for minified Android release builds.
 - Missing iOS URL scheme reported as `DEVELOPER_ERROR` instead of an Objective-C exception.
 
-[Unreleased]: https://github.com/nhonn/nitro-google-signin/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/nhonn/nitro-google-signin/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/nhonn/nitro-google-signin/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/nhonn/nitro-google-signin/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/nhonn/nitro-google-signin/releases/tag/v0.1.0

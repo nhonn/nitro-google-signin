@@ -1,7 +1,9 @@
 {
   "extends": "@docusaurus/tsconfig",
   "compilerOptions": {
-    "baseUrl": ".",
+    // TypeScript 7 removed `baseUrl`, which @docusaurus/tsconfig still sets.
+    "baseUrl": null,
+    "paths": { "@site/*": ["./*"] },
     "strict": true,
     "types": ["@docusaurus/module-type-aliases", "@docusaurus/theme-classic"]
   },

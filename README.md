@@ -3,7 +3,7 @@
 [![CI](https://github.com/nhonn/nitro-google-signin/actions/workflows/ci.yml/badge.svg)](https://github.com/nhonn/nitro-google-signin/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/nitro-google-signin)](https://www.npmjs.com/package/nitro-google-signin)
 
-Google Sign-In for [NitroUI](https://nitro-ui.com) apps: Credential Manager on Android and the Google Sign-In SDK on iOS, built with Nitro 1.0 (`nitro-core` `1.0.0-alpha.nightly.138`).
+Google Sign-In for [NitroUI](https://nitro-ui.com) apps: Credential Manager on Android and the Google Sign-In SDK on iOS, built with Nitro 1.0 (`nitro-core` `1.0.0-alpha.nightly.137`).
 
 ```sh
 bun add nitro-google-signin
@@ -33,7 +33,7 @@ bun run test:android # native harness tests in the example app, on a running emu
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the native tests and pull request checklist, and the [changelog](packages/nitro-google-signin/CHANGELOG.md) for releases.
 
-The root `overrides` pin `nitro-core` and `nitrogen` to the same nightly for the whole workspace, including the NitroUI CLI that prepares the example.
+The package pins `nitro-core` and `nitrogen` to the nightly NitroUI pins, so the whole workspace, including the NitroUI CLI that prepares the example, resolves one version. Bump them together with NitroUI.
 
 ## Run the example
 
