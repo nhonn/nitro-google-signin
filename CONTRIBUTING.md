@@ -62,11 +62,11 @@ The harness tests need a `.env` too, but not real IDs: CI copies `.env.example` 
 
 ## Releasing
 
-Maintainers release from `main`:
+Maintainers release from `master`:
 
 1. Move the `[Unreleased]` entries in the changelog under a new version heading and update the compare links.
 2. Bump `version` in `packages/nitro-google-signin/package.json`.
-3. Tag the commit `vX.Y.Z`, then run `bun publish` in `packages/nitro-google-signin`.
+3. Tag the commit `vX.Y.Z` and push the tag. The [Release workflow](.github/workflows/release.yml) checks that the tag matches the version, runs the checks, publishes to npm with provenance (a `-beta.1`-style version goes to the `next` dist-tag), creates the GitHub Release from the changelog section, and mirrors the package to GitHub Packages as `@nhonn/nitro-google-signin`.
 
 ## License
 

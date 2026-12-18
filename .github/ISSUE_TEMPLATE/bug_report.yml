@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Most `DEVELOPER_ERROR` and early `cancelled` results come from the Google Cloud setup. Check the [setup guide](https://github.com/nhonn/nitro-google-signin/blob/main/packages/nitro-google-signin/README.md#set-up-google-cloud) and [CONTRIBUTING.md](https://github.com/nhonn/nitro-google-signin/blob/main/CONTRIBUTING.md#before-you-open-an-issue) first.
+        Most `DEVELOPER_ERROR` and early `cancelled` results come from the Google Cloud setup. Check the [setup guide](https://github.com/nhonn/nitro-google-signin/blob/master/packages/nitro-google-signin/README.md#set-up-google-cloud) and [CONTRIBUTING.md](https://github.com/nhonn/nitro-google-signin/blob/master/CONTRIBUTING.md#before-you-open-an-issue) first.
         Never paste ID tokens, access tokens, server auth codes or client secrets.
   - type: textarea
     id: description

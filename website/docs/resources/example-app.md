@@ -5,7 +5,7 @@ description: Run the NitroUI example that calls every API.
 
 # Example app
 
-[`example`](https://github.com/nhonn/nitro-google-signin/tree/main/example) is a NitroUI app that calls every API, with the branded [sign-in button](../guides/sign-in-button.mdx) you can copy.
+[`example`](https://github.com/nhonn/nitro-google-signin/tree/master/example) is a NitroUI app that calls every API, with the branded [sign-in button](../guides/sign-in-button.mdx) you can copy.
 
 ## Configure the client IDs
 

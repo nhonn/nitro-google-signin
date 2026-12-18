@@ -50,7 +50,7 @@ const config: Config = {
       {
         docs: {
           sidebarPath: './sidebars.ts',
-          editUrl: `${repo}/tree/main/website/`,
+          editUrl: `${repo}/tree/master/website/`,
         },
         blog: false,
         theme: {

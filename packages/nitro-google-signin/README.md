@@ -122,7 +122,7 @@ const idToken = await getIdToken() // undefined when signed out
 
 ### Sign-in button
 
-The package ships no UI. The example app has a "Sign in with Google" button styled to [Google's branding guidelines](https://developers.google.com/identity/branding-guidelines), built from NitroUI views on top of `signInWithGoogle`. Copy [`GoogleSignInButton.tsx`](https://github.com/nhonn/nitro-google-signin/blob/main/example/src/GoogleSignInButton.tsx) and [`assets/google-logo.svg`](https://github.com/nhonn/nitro-google-signin/blob/main/example/src/assets/google-logo.svg) into your app:
+The package ships no UI. The example app has a "Sign in with Google" button styled to [Google's branding guidelines](https://developers.google.com/identity/branding-guidelines), built from NitroUI views on top of `signInWithGoogle`. Copy [`GoogleSignInButton.tsx`](https://github.com/nhonn/nitro-google-signin/blob/master/example/src/GoogleSignInButton.tsx) and [`assets/google-logo.svg`](https://github.com/nhonn/nitro-google-signin/blob/master/example/src/assets/google-logo.svg) into your app:
 
 ```tsx
 <GoogleSignInButton
@@ -221,7 +221,7 @@ Nitro carries only an error's message across the bridge, so every native failure
 
 ## Contributing
 
-See [CONTRIBUTING.md](https://github.com/nhonn/nitro-google-signin/blob/main/CONTRIBUTING.md). Release notes are in [CHANGELOG.md](CHANGELOG.md).
+See [CONTRIBUTING.md](https://github.com/nhonn/nitro-google-signin/blob/master/CONTRIBUTING.md). Release notes are in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 

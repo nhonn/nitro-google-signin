@@ -61,4 +61,4 @@ bun run build # static site in website/build
 - Add an entry under `## [Unreleased]` in `packages/nitro-google-signin/CHANGELOG.md` for user-visible changes.
 - Add or update harness tests for native behaviour that can run without a Google account.
 
-See [CONTRIBUTING.md](https://github.com/nhonn/nitro-google-signin/blob/main/CONTRIBUTING.md) for the release process.
+See [CONTRIBUTING.md](https://github.com/nhonn/nitro-google-signin/blob/master/CONTRIBUTING.md) for the release process.
