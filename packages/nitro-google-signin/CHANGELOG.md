@@ -4,6 +4,10 @@ All notable changes to `nitro-google-signin` are documented here. The format fol
 
 ## [Unreleased]
 
+## [0.1.3-beta.1] - 2026-12-18
+
+First release published by the tag-triggered release workflow, with npm provenance. No API or native changes.
+
 ## [0.1.2] - 2026-12-16
 
 Matches the `nitro-core` version NitroUI pins. No API changes.
@@ -43,7 +47,8 @@ First release. Depends on `nitro-core` `1.0.0-alpha.nightly.138.g43e09c161101`; 
 - Consumer ProGuard rules for minified Android release builds.
 - Missing iOS URL scheme reported as `DEVELOPER_ERROR` instead of an Objective-C exception.
 
-[Unreleased]: https://github.com/nhonn/nitro-google-signin/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/nhonn/nitro-google-signin/compare/v0.1.3-beta.1...HEAD
+[0.1.3-beta.1]: https://github.com/nhonn/nitro-google-signin/compare/v0.1.2...v0.1.3-beta.1
 [0.1.2]: https://github.com/nhonn/nitro-google-signin/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/nhonn/nitro-google-signin/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/nhonn/nitro-google-signin/releases/tag/v0.1.0
