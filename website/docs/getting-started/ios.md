@@ -35,7 +35,7 @@ Without the URL scheme, sign-in rejects with `DEVELOPER_ERROR` instead of crashi
 #include? "../.env"
 ```
 
-The `?` makes the include optional, so the project still builds on a fresh clone without `.env`.
+The `?` makes the include optional, so the project still builds on a fresh clone without `.env`. Because Xcode parses `.env` as an xcconfig, comments in it must start with `//`: a `#` line is read as a preprocessor directive and fails the build.
 
 ## Fallbacks and URL handling
 

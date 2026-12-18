@@ -9,7 +9,7 @@ val env: Map<String, String> = rootProject.file("../.env").let { file ->
   if (!file.isFile) return@let emptyMap()
   file.readLines()
     .map { it.trim() }
-    .filter { it.isNotEmpty() && !it.startsWith("#") && it.contains('=') }
+    .filter { it.isNotEmpty() && !it.startsWith("#") && !it.startsWith("//") && it.contains('=') }
     .associate { it.substringBefore('=').trim() to it.substringAfter('=').trim() }
 }
 

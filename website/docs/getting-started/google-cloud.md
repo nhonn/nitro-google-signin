@@ -19,12 +19,12 @@ Credential Manager reports a missing SHA-1 as a **cancellation** right after the
 
 ## Keep the client IDs in `.env`
 
-The client IDs live in each platform's native config, under the same keys Google's own SDKs read. Keep them out of git in a `.env` file at the project root, which the native builds read. Write `KEY=value` lines with no quotes and no spaces around `=`:
+The client IDs live in each platform's native config, under the same keys Google's own SDKs read. Keep them out of git in a `.env` file at the project root, which the native builds read. Write `KEY=value` lines with no quotes and no spaces around `=`. Start comments with `//`, not `#`: the iOS build includes `.env` as an xcconfig, where a `#` line is a preprocessor directive and fails the build.
 
-```sh title=".env"
-# Web application client: the ID token audience on both platforms.
+```text title=".env"
+// Web application client: the ID token audience on both platforms.
 GOOGLE_WEB_CLIENT_ID=123456789-web.apps.googleusercontent.com
-# iOS client and its reversed form, the URL scheme Google returns to.
+// iOS client and its reversed form, the URL scheme Google returns to.
 GOOGLE_IOS_CLIENT_ID=123456789-ios.apps.googleusercontent.com
 GOOGLE_IOS_URL_SCHEME=com.googleusercontent.apps.123456789-ios
 ```
