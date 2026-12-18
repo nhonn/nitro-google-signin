@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nitro-google-signin.otterspark.xyz/sitemap.xml

@@ -1,7 +1,7 @@
 {
   "name": "nitro-google-signin",
   "version": "0.1.3-beta.1",
-  "description": "Google Sign-In for NitroUI apps: Credential Manager on Android and the Google Sign-In SDK on iOS, built with Nitro 1.0.",
+  "description": "Google Sign-In for NitroUI apps on iOS and Android: Sign in with Google through Credential Manager on Android and the Google Sign-In SDK on iOS, with ID tokens, server auth codes and typed errors. A Nitro 1.0 module in Swift and Kotlin.",
   "type": "module",
   "module": "./src/index.ts",
   "types": "./src/index.ts",
@@ -50,7 +50,19 @@
     "oauth",
     "openid-connect",
     "ios",
-    "android"
+    "android",
+    "google-auth",
+    "google-login",
+    "google-oauth",
+    "sign-in",
+    "login",
+    "authentication",
+    "jetpack-credential-manager",
+    "googleid",
+    "google-identity",
+    "swift",
+    "kotlin",
+    "nitrogen"
   ],
   "license": "MIT",
   "author": "Noah Nguyen <noahnguyen078@gmail.com>",
@@ -59,7 +71,7 @@
     "url": "git+https://github.com/nhonn/nitro-google-signin.git",
     "directory": "packages/nitro-google-signin"
   },
-  "homepage": "https://github.com/nhonn/nitro-google-signin#readme",
+  "homepage": "https://nitro-google-signin.otterspark.xyz",
   "bugs": {
     "url": "https://github.com/nhonn/nitro-google-signin/issues"
   },

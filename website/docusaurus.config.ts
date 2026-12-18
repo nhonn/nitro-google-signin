@@ -39,6 +39,30 @@ const config: Config = {
     },
   },
 
+  headTags: [
+    {
+      tagName: 'link',
+      attributes: { rel: 'alternate', type: 'text/plain', href: '/llms.txt', title: 'llms.txt' },
+    },
+    {
+      tagName: 'script',
+      attributes: { type: 'application/ld+json' },
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'SoftwareSourceCode',
+        name: 'nitro-google-signin',
+        description:
+          'Google Sign-In for NitroUI apps on iOS and Android: Credential Manager on Android and the Google Sign-In SDK on iOS, as a Nitro 1.0 module in Swift and Kotlin.',
+        url: 'https://nitro-google-signin.otterspark.xyz',
+        codeRepository: repo,
+        programmingLanguage: ['TypeScript', 'Swift', 'Kotlin'],
+        runtimePlatform: ['iOS', 'Android', 'NitroUI'],
+        license: 'https://opensource.org/licenses/MIT',
+        author: { '@type': 'Person', name: 'Noah Nguyen' },
+      }),
+    },
+  ],
+
   i18n: {
     defaultLocale: 'en',
     locales: ['en'],
@@ -61,6 +85,13 @@ const config: Config = {
   ],
 
   themeConfig: {
+    metadata: [
+      {
+        name: 'keywords',
+        content:
+          'nitro-google-signin, NitroUI, Nitro modules, Google Sign-In, Sign in with Google, Credential Manager, Google Sign-In SDK iOS, OAuth, OpenID Connect, ID token, Swift, Kotlin',
+      },
+    ],
     colorMode: {
       defaultMode: 'light',
       disableSwitch: true,

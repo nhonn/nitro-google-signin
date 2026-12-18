@@ -1,0 +1,42 @@
+# nitro-google-signin
+
+> Google Sign-In for NitroUI apps on iOS and Android. Android uses Jetpack Credential Manager and AuthorizationClient; iOS uses the Google Sign-In SDK 10. One typed TypeScript API, implemented in Swift and Kotlin as a Nitro 1.0 module. Install with `bun add nitro-google-signin`. MIT licensed.
+
+Key facts:
+- Package: `nitro-google-signin` on npm. Peer dependency: `nitro-ui-renderer` 0.3.0 or newer. Requires iOS 16+ and Android API 26+.
+- One-call sign-in: `signInWithGoogle()` resolves a `GoogleSession` (with `idToken`), or `undefined` when the user cancels.
+- Full API on `GoogleSignIn`: `configure`, `signIn`, `createAccount`, `presentExplicitSignIn`, `requestScopes`, `getCurrentUser`, `getTokens`, `clearCachedAccessToken`, `signOut`, `revokeAccess`, `checkPlayServices`.
+- Errors carry a `[CODE]` tag; `getGoogleSignInErrorCode(error)` returns it as a typed union.
+- Client IDs come from Info.plist (`GIDClientID`, `GIDServerClientID`) and the Android `default_web_client_id` resource. No google-services.json is needed.
+- Not a React Native library: it targets NitroUI and does not depend on `react-native`.
+
+## Getting started
+
+- [Overview](https://nitro-google-signin.otterspark.xyz/docs): what the package does and its requirements
+- [Installation](https://nitro-google-signin.otterspark.xyz/docs/getting-started/installation): install and nitro-core overrides
+- [Google Cloud setup](https://nitro-google-signin.otterspark.xyz/docs/getting-started/google-cloud): the Web, iOS and Android OAuth clients
+- [iOS setup](https://nitro-google-signin.otterspark.xyz/docs/getting-started/ios): Info.plist keys and URL scheme
+- [Android setup](https://nitro-google-signin.otterspark.xyz/docs/getting-started/android): default_web_client_id and SHA-1 fingerprints
+- [Quick start](https://nitro-google-signin.otterspark.xyz/docs/getting-started/quick-start): sign a user in and send the ID token to a backend
+
+## Guides
+
+- [Sign-in flows](https://nitro-google-signin.otterspark.xyz/docs/guides/sign-in-flows)
+- [Sign-in button](https://nitro-google-signin.otterspark.xyz/docs/guides/sign-in-button): a "Sign in with Google" button that follows Google's branding guidelines
+- [Tokens](https://nitro-google-signin.otterspark.xyz/docs/guides/tokens)
+- [Scopes and server auth codes](https://nitro-google-signin.otterspark.xyz/docs/guides/scopes)
+- [Errors](https://nitro-google-signin.otterspark.xyz/docs/guides/errors)
+- [Platform differences](https://nitro-google-signin.otterspark.xyz/docs/guides/platform-differences)
+
+## API reference
+
+- [GoogleSignIn](https://nitro-google-signin.otterspark.xyz/docs/api/google-sign-in)
+- [Helpers](https://nitro-google-signin.otterspark.xyz/docs/api/helpers)
+- [Types](https://nitro-google-signin.otterspark.xyz/docs/api/types)
+- [Error codes](https://nitro-google-signin.otterspark.xyz/docs/api/error-codes)
+
+## Optional
+
+- [Example app](https://nitro-google-signin.otterspark.xyz/docs/resources/example-app)
+- [Changelog](https://nitro-google-signin.otterspark.xyz/docs/resources/changelog)
+- [Source on GitHub](https://github.com/nhonn/nitro-google-signin)
