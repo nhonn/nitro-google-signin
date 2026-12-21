@@ -4,7 +4,7 @@ import type { GoogleSession } from './types/GoogleSession'
 import type { SignInResult } from './types/SignInResult'
 
 const session: GoogleSession = {
-  user: { id: '1', email: 'ada@example.com' } as GoogleSession['user'],
+  user: { id: '1', email: 'ada@example.com' },
   scopes: ['openid'],
   idToken: 'id-token',
 }
@@ -13,7 +13,7 @@ const signIn = mock<() => Promise<SignInResult>>()
 const presentExplicitSignIn = mock<() => Promise<SignInResult>>()
 const getTokens = mock<() => Promise<{ idToken: string; accessToken: string }>>()
 
-mock.module('./GoogleSignIn.nitro', () => ({
+await mock.module('./GoogleSignIn.nitro', () => ({
   GoogleSignIn: { signIn, presentExplicitSignIn, getTokens },
 }))
 
@@ -54,7 +54,7 @@ describe('signInWithGoogle', () => {
 
   test('propagates failures', async () => {
     signIn.mockRejectedValue(new Error('[DEVELOPER_ERROR] 10'))
-    expect(signInWithGoogle()).rejects.toThrow('[DEVELOPER_ERROR] 10')
+    await expect(signInWithGoogle()).rejects.toThrow('[DEVELOPER_ERROR] 10')
   })
 })
 
@@ -71,6 +71,6 @@ describe('getIdToken', () => {
 
   test('rethrows other failures', async () => {
     getTokens.mockRejectedValue(new Error('[NO_PRESENTER] No Activity.'))
-    expect(getIdToken()).rejects.toThrow('[NO_PRESENTER] No Activity.')
+    await expect(getIdToken()).rejects.toThrow('[NO_PRESENTER] No Activity.')
   })
 })

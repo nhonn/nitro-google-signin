@@ -6,8 +6,6 @@ singleQuote = true
 [lint]
 # Same plugins as oxlint: its defaults (eslint, typescript, unicorn, oxc) plus react and import.
 plugins = ["react", "import"]
-# oxlint ran no type-aware rules.
-typeAware = false
 ignorePatterns = ["**/nitrogen/generated/**", "**/.nitro/**", "**/.build/**"]
 
 [lint.categories]
@@ -17,6 +15,3 @@ suspicious = "error"
 [lint.rules]
 "no-unused-vars" = "off"
 "react/react-in-jsx-scope" = "off"
-# bun lint turns these plugins on when a package.json lists bun or react; oxlint did not run them.
-"bun:test/*" = "off"
-"jsx-a11y/*" = "off"

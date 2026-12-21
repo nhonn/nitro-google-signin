@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useId, useState, type ReactNode } from 'react'
 import { clsx } from 'clsx'
 import useBaseUrl from '@docusaurus/useBaseUrl'
 
@@ -32,20 +32,22 @@ function Options<T extends string>({
   value: T
   onChange: (value: T) => void
 }) {
+  const group = useId()
   return (
     <div className={styles.group} role="radiogroup" aria-label={name}>
       <span className={styles.groupLabel}>{name}</span>
       {values.map((v) => (
-        <button
-          key={v}
-          type="button"
-          role="radio"
-          aria-checked={v === value}
-          className={clsx(styles.pill, v === value && styles.pillActive)}
-          onClick={() => onChange(v)}
-        >
+        <label key={v} className={clsx(styles.pill, v === value && styles.pillActive)}>
+          <input
+            type="radio"
+            className={styles.radio}
+            name={group}
+            value={v}
+            checked={v === value}
+            onChange={() => onChange(v)}
+          />
           {v}
-        </button>
+        </label>
       ))}
     </div>
   )
