@@ -1,8 +1,8 @@
 {
   "name": "nitro-google-signin",
-  "packageManager": "bun@1.4.4",
+  "packageManager": "bun@1.5.0",
   "engines": {
-    "bun": ">=1.4.4"
+    "bun": ">=1.5.0"
   },
   "workspaces": [
     "packages/*",
@@ -16,13 +16,12 @@
     "test:ios": "bun run --cwd example nitro-ui test --platform ios",
     "test:android": "bun run --cwd example nitro-ui test --platform android",
     "example": "bun run --cwd example",
-    "lint": "oxlint --deny-warnings",
+    "lint": "bun lint --max-warnings=0",
     "format": "bun fmt",
     "format:check": "bun fmt --check"
   },
   "devDependencies": {
-    "@types/bun": "1.4.5",
-    "oxlint": "1.98.0",
+    "@types/bun": "1.5.0",
     "typescript": "7.0.2"
   }
 }
