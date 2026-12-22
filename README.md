@@ -38,7 +38,7 @@ Run `bun add nitro-google-signin` and `bun run nitro-ui prepare`, create the Web
 Android uses Jetpack Credential Manager (`androidx.credentials`, `googleid`) and `AuthorizationClient`. iOS uses the [Google Sign-In SDK for iOS](https://github.com/google/GoogleSignIn-iOS) 10, installed with Swift Package Manager.
 
 **Does it need `google-services.json` or `GoogleService-Info.plist`?**
-No. Client IDs go in `Info.plist` and the `default_web_client_id` string resource, which can be generated from a `.env` file.
+No. Client IDs go in `Info.plist` and the `default_web_client_id` string resource, which NitroUI can fill from a `.env` file.
 
 **Does it ship a "Sign in with Google" button?**
 The package ships no UI. The example app has a button that follows [Google's branding guidelines](https://developers.google.com/identity/branding-guidelines), which you can copy: see the [sign-in button guide](https://nitro-google-signin.otterspark.xyz/docs/guides/sign-in-button).
@@ -78,13 +78,13 @@ The example reads its OAuth client IDs from `example/.env`, so it needs no `Goog
 cp example/.env.example example/.env
 ```
 
-| Key                     | Value                                                          |
-| ----------------------- | -------------------------------------------------------------- |
-| `GOOGLE_WEB_CLIENT_ID`  | The **Web application** client ID, used on both platforms.     |
-| `GOOGLE_IOS_CLIENT_ID`  | The **iOS** client ID.                                         |
-| `GOOGLE_IOS_URL_SCHEME` | The reversed iOS client ID, `com.googleusercontent.apps.<id>`. |
+| Key                                  | Value                                                          |
+| ------------------------------------ | -------------------------------------------------------------- |
+| `NITRO_PUBLIC_GOOGLE_WEB_CLIENT_ID`  | The **Web application** client ID, used on both platforms.     |
+| `NITRO_PUBLIC_GOOGLE_IOS_CLIENT_ID`  | The **iOS** client ID.                                         |
+| `NITRO_PUBLIC_GOOGLE_IOS_URL_SCHEME` | The reversed iOS client ID, `com.googleusercontent.apps.<id>`. |
 
-Write `KEY=value` lines without quotes or spaces around `=`. The iOS build reads them into `Info.plist` through `example/ios/GoogleSignIn.xcconfig`, and the Android build turns `GOOGLE_WEB_CLIENT_ID` into the `default_web_client_id` resource. The values are compiled into the app, so rebuild it after changing `.env`. On Android, also register the example's package name and the SHA-1 of `example/android/app/debug.keystore` on an Android OAuth client in the same project. Then:
+NitroUI passes `NITRO_PUBLIC_*` keys to the native builds: the iOS build reads them into `Info.plist` as build settings, and the Android build turns `NITRO_PUBLIC_GOOGLE_WEB_CLIENT_ID` into the `default_web_client_id` resource. The values are compiled into the app, so rebuild it after changing `.env`. On Android, also register the example's package name and the SHA-1 of `example/android/app/debug.keystore` on an Android OAuth client in the same project. Then:
 
 ```sh
 cd example

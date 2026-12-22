@@ -5,20 +5,17 @@ description: Generate the default_web_client_id resource from .env.
 
 # Android setup
 
-No manifest changes are needed. The Web client ID comes from the `default_web_client_id` string resource, which the app module's `build.gradle.kts` generates from `.env`:
+No manifest changes are needed. The Web client ID comes from the `default_web_client_id` string resource, which the app module's `build.gradle.kts` fills from the manifest placeholder NitroUI 0.7.0 and later adds for the `.env` key:
 
 ```kotlin title="android/app/build.gradle.kts"
-val env: Map<String, String> = rootProject.file("../.env").let { file ->
-  if (!file.isFile) return@let emptyMap()
-  file.readLines()
-    .map { it.trim() }
-    .filter { it.isNotEmpty() && !it.startsWith("#") && !it.startsWith("//") && it.contains('=') }
-    .associate { it.substringBefore('=').trim() to it.substringAfter('=').trim() }
-}
-
-android {
-  defaultConfig {
-    resValue("string", "default_web_client_id", env["GOOGLE_WEB_CLIENT_ID"] ?: "")
+androidComponents {
+  onVariants { variant ->
+    variant.resValues.put(
+      variant.makeResValueKey("string", "default_web_client_id"),
+      variant.manifestPlaceholders.map {
+        com.android.build.api.variant.ResValue(it["NITRO_PUBLIC_GOOGLE_WEB_CLIENT_ID"] ?: "")
+      },
+    )
   }
 }
 ```

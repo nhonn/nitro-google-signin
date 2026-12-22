@@ -14,7 +14,6 @@
 
 /* Begin PBXFileReference section */
 		AABBCCDD0000000000000001 /* ../.nitro/NitroUI.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = ../.nitro/NitroUI.xcconfig; sourceTree = "<group>"; };
-		AABBCCDD0000000000000002 /* GoogleSignIn.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = GoogleSignIn.xcconfig; sourceTree = "<group>"; };
 		B85AA9E8305B1D50002C8DF6 /* NitroUI.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NitroUI.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B8A55E023070000000000001 /* NitroUIImages.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = NitroUIImages.xcassets; sourceTree = DERIVED_FILE_DIR; };
 		B8A55E023070000000000002 /* NitroUIFramework.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = NitroUIFramework.c; sourceTree = DERIVED_FILE_DIR; };
@@ -62,7 +61,6 @@
 		B85AA9DF305B1D50002C8DF6 = {
 			isa = PBXGroup;
 			children = (
-				AABBCCDD0000000000000002 /* GoogleSignIn.xcconfig */,
 				B8A55E023070000000000002 /* NitroUIFramework.c */,
 				B8A55E023070000000000001 /* NitroUIImages.xcassets */,
 				B85AA9EA305B1D50002C8DF6 /* NitroUI */,
@@ -179,7 +177,7 @@
 /* Begin XCBuildConfiguration section */
 		B85AA9FC305B1D52002C8DF6 /* Debug configuration for PBXNativeTarget "NitroUI" */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = AABBCCDD0000000000000002 /* GoogleSignIn.xcconfig */;
+			baseConfigurationReference = AABBCCDD0000000000000001 /* ../.nitro/NitroUI.xcconfig */;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
@@ -210,7 +208,7 @@
 		};
 		B85AA9FD305B1D52002C8DF6 /* Release configuration for PBXNativeTarget "NitroUI" */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = AABBCCDD0000000000000002 /* GoogleSignIn.xcconfig */;
+			baseConfigurationReference = AABBCCDD0000000000000001 /* ../.nitro/NitroUI.xcconfig */;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;

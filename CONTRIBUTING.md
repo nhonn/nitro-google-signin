@@ -40,6 +40,8 @@ bun run typecheck
 bun run test
 ```
 
+`bun install` sets up a pre-commit hook (`.githooks/pre-commit`) that runs the lint, format and typecheck checks.
+
 `bun run test` runs the TypeScript unit tests. Native behaviour is covered by [nitro-ui-harness](https://www.npmjs.com/package/nitro-ui-harness) tests in `example/__tests__`, which run inside the example app:
 
 ```sh
@@ -49,7 +51,7 @@ bun run test:android --device <adb-serial>
 
 CI builds the example and runs the harness tests on an iOS simulator and an Android emulator. Name tests that only apply to one platform `*.ios.harness.ts` or `*.android.harness.ts`.
 
-To try a change by hand, copy `example/.env.example` to `example/.env` and fill in your OAuth client IDs, see [Run the example](README.md#run-the-example). The native builds read `.env`, so rebuild the app after changing it. `.env` is gitignored; do not commit real client IDs.
+To try a change by hand, copy `example/.env.example` to `example/.env` and fill in your OAuth client IDs, see [Run the example](README.md#run-the-example). NitroUI passes its `NITRO_PUBLIC_*` keys to the native builds, so rebuild the app after changing it. `.env` is gitignored; do not commit real client IDs.
 
 The harness tests need a `.env` too, but not real IDs: CI copies `.env.example` as is.
 

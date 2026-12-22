@@ -26,8 +26,8 @@ function describeError(error: unknown): string {
   return code === undefined ? message : `${code}: ${message}`
 }
 
-// The client IDs come from example/.env: the iOS build puts them in Info.plist through ios/GoogleSignIn.xcconfig,
-// and the Android build turns GOOGLE_WEB_CLIENT_ID into the default_web_client_id resource.
+// The client IDs come from the NITRO_PUBLIC_GOOGLE_* keys in example/.env: the iOS build puts them in Info.plist,
+// and the Android build turns NITRO_PUBLIC_GOOGLE_WEB_CLIENT_ID into the default_web_client_id resource.
 function configure(): string | undefined {
   try {
     GoogleSignIn.configure({ requestOfflineAccess: true })

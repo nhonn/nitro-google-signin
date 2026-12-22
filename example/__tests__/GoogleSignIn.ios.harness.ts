@@ -38,7 +38,7 @@ describe('iOS URL scheme check', () => {
   afterAll(() => GoogleSignIn.configure())
 
   it('rejects sign-in with DEVELOPER_ERROR instead of crashing', async () => {
-    // Info.plist registers only GOOGLE_IOS_URL_SCHEME from example/.env, the reversed form of its GIDClientID.
+    // Info.plist registers only NITRO_PUBLIC_GOOGLE_IOS_URL_SCHEME from example/.env, the reversed form of its GIDClientID.
     GoogleSignIn.configure({ iosClientId: 'UNREGISTERED_CLIENT_ID.apps.googleusercontent.com' })
     expect(await rejectionCode(GoogleSignIn.presentExplicitSignIn())).toBe('DEVELOPER_ERROR')
   })

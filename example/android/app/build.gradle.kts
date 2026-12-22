@@ -4,15 +4,6 @@ plugins {
   id("com.margelo.nitroui")
 }
 
-// KEY=value lines from example/.env; GOOGLE_WEB_CLIENT_ID becomes the default_web_client_id resource.
-val env: Map<String, String> = rootProject.file("../.env").let { file ->
-  if (!file.isFile) return@let emptyMap()
-  file.readLines()
-    .map { it.trim() }
-    .filter { it.isNotEmpty() && !it.startsWith("#") && !it.startsWith("//") && it.contains('=') }
-    .associate { it.substringBefore('=').trim() to it.substringAfter('=').trim() }
-}
-
 android {
   namespace = "com.example.example"
   compileSdk = 36
@@ -23,7 +14,6 @@ android {
     targetSdk = 36
     versionCode = 1
     versionName = "1.0"
-    resValue("string", "default_web_client_id", env["GOOGLE_WEB_CLIENT_ID"] ?: "")
   }
   signingConfigs {
     getByName("debug") {
@@ -45,6 +35,19 @@ android {
       // See https://developer.android.com/studio/publish/app-signing.
       signingConfig = signingConfigs.getByName("debug")
     }
+  }
+}
+
+// The library reads the Web client ID from default_web_client_id. The NitroUI plugin adds each NITRO_PUBLIC_* key
+// from the .env files as a manifest placeholder per variant, so the resource is filled from there.
+androidComponents {
+  onVariants { variant ->
+    variant.resValues.put(
+      variant.makeResValueKey("string", "default_web_client_id"),
+      variant.manifestPlaceholders.map {
+        com.android.build.api.variant.ResValue(it["NITRO_PUBLIC_GOOGLE_WEB_CLIENT_ID"] ?: "")
+      },
+    )
   }
 }
 

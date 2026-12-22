@@ -15,13 +15,13 @@ The example reads its OAuth client IDs from `example/.env`, so it needs no `Goog
 cp example/.env.example example/.env
 ```
 
-| Key                     | Value                                                          |
-| ----------------------- | -------------------------------------------------------------- |
-| `GOOGLE_WEB_CLIENT_ID`  | The **Web application** client ID, used on both platforms.     |
-| `GOOGLE_IOS_CLIENT_ID`  | The **iOS** client ID.                                         |
-| `GOOGLE_IOS_URL_SCHEME` | The reversed iOS client ID, `com.googleusercontent.apps.<id>`. |
+| Key                                  | Value                                                          |
+| ------------------------------------ | -------------------------------------------------------------- |
+| `NITRO_PUBLIC_GOOGLE_WEB_CLIENT_ID`  | The **Web application** client ID, used on both platforms.     |
+| `NITRO_PUBLIC_GOOGLE_IOS_CLIENT_ID`  | The **iOS** client ID.                                         |
+| `NITRO_PUBLIC_GOOGLE_IOS_URL_SCHEME` | The reversed iOS client ID, `com.googleusercontent.apps.<id>`. |
 
-Write `KEY=value` lines without quotes or spaces around `=`, and start comments with `//`, not `#`. The iOS build reads them into `Info.plist` through `example/ios/GoogleSignIn.xcconfig`, and the Android build turns `GOOGLE_WEB_CLIENT_ID` into the `default_web_client_id` resource. The values are compiled into the app, so rebuild it after changing `.env`.
+NitroUI passes `NITRO_PUBLIC_*` keys to the native builds: the iOS build reads them into `Info.plist` as build settings, and the Android build turns `NITRO_PUBLIC_GOOGLE_WEB_CLIENT_ID` into the `default_web_client_id` resource. The values are compiled into the app, so rebuild it after changing `.env`.
 
 On Android, also register the example's package name and the SHA-1 of `example/android/app/debug.keystore` on an Android OAuth client in the same project.
 

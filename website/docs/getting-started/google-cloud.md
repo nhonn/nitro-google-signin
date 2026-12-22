@@ -19,14 +19,14 @@ Credential Manager reports a missing SHA-1 as a **cancellation** right after the
 
 ## Keep the client IDs in `.env`
 
-The client IDs live in each platform's native config, under the same keys Google's own SDKs read. Keep them out of git in a `.env` file at the project root, which the native builds read. Write `KEY=value` lines with no quotes and no spaces around `=`. Start comments with `//`, not `#`: the iOS build includes `.env` as an xcconfig, where a `#` line is a preprocessor directive and fails the build.
+The client IDs live in each platform's native config, under the same keys Google's own SDKs read. Keep them out of git in a `.env` file at the app root. NitroUI 0.7.0 and later passes its `NITRO_PUBLIC_*` keys to the native builds as iOS build settings and Android manifest placeholders:
 
 ```text title=".env"
-// Web application client: the ID token audience on both platforms.
-GOOGLE_WEB_CLIENT_ID=123456789-web.apps.googleusercontent.com
-// iOS client and its reversed form, the URL scheme Google returns to.
-GOOGLE_IOS_CLIENT_ID=123456789-ios.apps.googleusercontent.com
-GOOGLE_IOS_URL_SCHEME=com.googleusercontent.apps.123456789-ios
+# Web application client: the ID token audience on both platforms.
+NITRO_PUBLIC_GOOGLE_WEB_CLIENT_ID=123456789-web.apps.googleusercontent.com
+# iOS client and its reversed form, the URL scheme Google returns to.
+NITRO_PUBLIC_GOOGLE_IOS_CLIENT_ID=123456789-ios.apps.googleusercontent.com
+NITRO_PUBLIC_GOOGLE_IOS_URL_SCHEME=com.googleusercontent.apps.123456789-ios
 ```
 
 The values are compiled into the app, so rebuild it after changing `.env`.
